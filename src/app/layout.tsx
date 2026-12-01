@@ -6,13 +6,29 @@ import { OcrRunner } from '@/components/OcrRunner';
 import { SyncRunner } from '@/components/SyncRunner';
 import { DialogHost } from '@/components/ui/DialogHost';
 import { DatabaseGate } from '@/components/DatabaseGate';
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from '@/lib/site';
 
 
+// The canonical URL is set per public page (/, /privacy), not here, so app pages don't inherit it.
 export const metadata: Metadata = {
-  title: 'QuickScan',
-  description:
-    'Scan documents with your phone camera: crop, enhance and export them as searchable PDFs with on-device text recognition. Offline-first and private, with no signup required.',
-  alternates: { canonical: 'https://scantab.vercel.app/' },
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  applicationName: 'QuickScan',
+  openGraph: {
+    type: 'website',
+    siteName: 'QuickScan',
+    url: '/',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: '/icons/icon-512.png', width: 512, height: 512, alt: 'QuickScan' }],
+  },
+  twitter: {
+    card: 'summary',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ['/icons/icon-512.png'],
+  },
   appleWebApp: {
     capable: true,
     statusBarStyle: 'default',
